@@ -1,0 +1,223 @@
+/* Basic reset so spacing feels consistent */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Sets the popup size, font, and colors */
+body {
+  width: 320px;
+  padding: 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #1f2937;
+  background-color: #f9fafb;
+}
+
+/* Top title bar */
+.header {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Makes sure elements with the HTML "hidden" attribute stay hidden */
+[hidden] {
+  display: none !important;
+}
+
+/* Simple white box for the main message / problem info */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+/* Error text color */
+.error {
+  color: #b91c1c;
+}
+
+/* Problem title inside the card */
+#problem-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+/* Difficulty badge */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.easy {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge.medium {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge.hard {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* Row for action buttons */
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #f3f4f6;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background-color: #e5e7eb;
+}
+
+button.primary {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+button.primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+/* Topic tag pills */
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.topic-tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: #e0e7ff;
+  color: #3730a3;
+  font-size: 12px;
+}
+
+/* Clickable heading that opens/closes the saved questions list */
+#saved-summary {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+/* Add a little space below the heading when the list is open */
+#saved-section[open] #saved-summary {
+  margin-bottom: 8px;
+}
+
+/* Scrollable container for grouped saved questions */
+#saved-list {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.topic-group {
+  margin-bottom: 10px;
+}
+
+.topic-group h3 {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3730a3;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.saved-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.saved-item a {
+  flex: 1;
+  min-width: 0;
+  color: #1f2937;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saved-item a:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.saved-item .badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 1px 6px;
+}
+
+/* Small delete button next to each saved question */
+.delete-btn {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Softer text for helper messages */
+.muted {
+  color: #6b7280;
+  font-size: 13px;
+}
