@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <title>LeetCode Topic Saver</title>
-  <!-- Connects our CSS file to style the popup -->
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
@@ -12,12 +11,10 @@
   </header>
 
   <main>
-    <!-- Shows loading, error, or "Open a LeetCode problem" messages -->
     <section id="message-box" class="card">
       <p id="status-text">Checking this page...</p>
     </section>
 
-    <!-- Shows the current problem once fetched (hidden until loaded) -->
     <section id="problem-card" class="card" hidden>
       <h2 id="problem-title"></h2>
       <span id="problem-difficulty" class="badge"></span>
@@ -27,11 +24,9 @@
         <button id="save-btn" class="primary" type="button">Save</button>
       </div>
 
-      <!-- Topics stay hidden until the user clicks "Show topics" -->
       <div id="topics-list" class="topics" hidden></div>
     </section>
 
-    <!-- Collapsed by default so saved topic names don't spoil the current question -->
     <details id="saved-section">
       <summary id="saved-summary">Saved Questions</summary>
       <p id="saved-empty" class="muted">No saved questions yet.</p>
@@ -39,7 +34,6 @@
     </details>
   </main>
 
-  <!-- Runs our JavaScript after the HTML above has loaded -->
   <script src="popup.js"></script>
 </body>
 </html>
