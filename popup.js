@@ -1,4 +1,3 @@
-// Grab HTML elements we will read or update
 const messageBox = document.getElementById("message-box");
 const statusText = document.getElementById("status-text");
 const problemCard = document.getElementById("problem-card");
@@ -11,11 +10,8 @@ const savedSummary = document.getElementById("saved-summary");
 const savedEmpty = document.getElementById("saved-empty");
 const savedList = document.getElementById("saved-list");
 
-// Stores the problem currently shown in the popup
 let currentProblem = null;
 
-// Pulls the problem slug (like "two-sum") out of a LeetCode problem URL.
-// Returns null if the URL is not a LeetCode problem page.
 function getProblemSlug(url) {
   if (!url) {
     return null;
@@ -24,7 +20,6 @@ function getProblemSlug(url) {
   try {
     const parsed = new URL(url);
 
-    // Only accept leetcode.com URLs
     if (
       parsed.hostname !== "leetcode.com" &&
       parsed.hostname !== "www.leetcode.com"
@@ -32,7 +27,6 @@ function getProblemSlug(url) {
       return null;
     }
 
-    // Look for "/problems/<slug>" at the start of the path
     const match = parsed.pathname.match(/^\/problems\/([^/]+)/);
     return match ? match[1] : null;
   } catch (error) {
@@ -40,7 +34,6 @@ function getProblemSlug(url) {
   }
 }
 
-// Shows a status, loading, or error message (and hides the problem card)
 function showStatus(message, isError = false) {
   messageBox.hidden = false;
   problemCard.hidden = true;
@@ -48,7 +41,6 @@ function showStatus(message, isError = false) {
   statusText.className = isError ? "error" : "";
 }
 
-// Calls LeetCode's unofficial GraphQL endpoint to get problem details
 async function fetchProblem(slug) {
   const query = `
     query getQuestion($titleSlug: String!) {
@@ -76,7 +68,6 @@ async function fetchProblem(slug) {
     throw new Error("Could not reach LeetCode. Check your internet connection.");
   }
 
-  // Handle HTTP errors like 403 (blocked), 429 (too many requests), or 500
   if (!response.ok) {
     throw new Error(`LeetCode returned an error (HTTP ${response.status}).`);
   }
@@ -88,7 +79,6 @@ async function fetchProblem(slug) {
     throw new Error("LeetCode sent an unexpected response format.");
   }
 
-  // Handle GraphQL-level errors if LeetCode rejects or changes the query
   if (result.errors && result.errors.length > 0) {
     throw new Error("LeetCode could not load this problem right now.");
   }
@@ -107,13 +97,11 @@ async function fetchProblem(slug) {
   };
 }
 
-// Reads the saved questions array from Chrome's local storage
 async function getSavedProblems() {
   const data = await chrome.storage.local.get({ savedProblems: [] });
   return data.savedProblems;
 }
 
-// Saves a problem to Chrome's local storage (skips duplicates)
 async function saveProblem(problem) {
   const saved = await getSavedProblems();
   const alreadySaved = saved.some((item) => item.slug === problem.slug);
@@ -124,25 +112,21 @@ async function saveProblem(problem) {
   }
 }
 
-// Removes a problem from Chrome's local storage by its slug
 async function deleteProblem(slug) {
   const saved = await getSavedProblems();
   const updated = saved.filter((item) => item.slug !== slug);
   await chrome.storage.local.set({ savedProblems: updated });
 }
 
-// Updates the Save button text and state
 function updateSaveButton(isSaved) {
   saveBtn.textContent = isSaved ? "Saved" : "Save";
   saveBtn.disabled = isSaved;
 }
 
-// Groups saved questions by topic (for example: Array -> [Two Sum, ...])
 function groupByTopic(problems) {
   const groups = {};
 
   for (const problem of problems) {
-    // If a problem has no topics, put it under "Other"
     const topics = problem.topics.length > 0 ? problem.topics : ["Other"];
 
     for (const topic of topics) {
@@ -156,7 +140,6 @@ function groupByTopic(problems) {
   return groups;
 }
 
-// Displays all saved questions grouped under their topic names
 async function renderSavedProblems() {
   const saved = await getSavedProblems();
   savedSummary.textContent = `Saved Questions (${saved.length})`;
@@ -169,8 +152,6 @@ async function renderSavedProblems() {
 
   savedEmpty.hidden = true;
   const groups = groupByTopic(saved);
-
-  // Sort topic names alphabetically (Array, Hash Table, String, ...)
   const topicNames = Object.keys(groups).sort();
 
   for (const topic of topicNames) {
@@ -195,7 +176,6 @@ async function renderSavedProblems() {
       badge.className = `badge ${problem.difficulty.toLowerCase()}`;
       badge.textContent = problem.difficulty;
 
-      // Small button to delete this question from storage and all topic groups
       const deleteBtn = document.createElement("button");
       deleteBtn.type = "button";
       deleteBtn.className = "delete-btn";
@@ -207,7 +187,6 @@ async function renderSavedProblems() {
         try {
           await deleteProblem(problem.slug);
 
-          // If the deleted question is currently open, switch "Saved" back to "Save"
           if (currentProblem && currentProblem.slug === problem.slug) {
             updateSaveButton(false);
           }
@@ -228,7 +207,6 @@ async function renderSavedProblems() {
   }
 }
 
-// Fills the problem card with the fetched data (topics stay hidden at first)
 function renderProblem(problem) {
   messageBox.hidden = true;
   problemCard.hidden = false;
@@ -237,7 +215,6 @@ function renderProblem(problem) {
   problemDifficulty.textContent = problem.difficulty;
   problemDifficulty.className = `badge ${problem.difficulty.toLowerCase()}`;
 
-  // Clear old tags and build new topic tag pills
   topicsList.innerHTML = "";
   if (problem.topics.length === 0) {
     const empty = document.createElement("span");
@@ -253,19 +230,16 @@ function renderProblem(problem) {
     }
   }
 
-  // Keep topics hidden so they aren't spoiled right away
   topicsList.hidden = true;
   toggleTopicsBtn.textContent = "Show topics";
 }
 
-// Show or hide the topic tags when the button is clicked
 toggleTopicsBtn.addEventListener("click", () => {
   const isHidden = topicsList.hidden;
   topicsList.hidden = !isHidden;
   toggleTopicsBtn.textContent = isHidden ? "Hide topics" : "Show topics";
 });
 
-// Save the current problem when the Save button is clicked
 saveBtn.addEventListener("click", async () => {
   if (!currentProblem) {
     return;
@@ -280,7 +254,6 @@ saveBtn.addEventListener("click", async () => {
   }
 });
 
-// Runs when the popup opens
 async function init() {
   await renderSavedProblems();
 
@@ -299,7 +272,6 @@ async function init() {
     currentProblem = await fetchProblem(slug);
     renderProblem(currentProblem);
 
-    // Check if this problem was already saved before
     const saved = await getSavedProblems();
     const isAlreadySaved = saved.some((item) => item.slug === currentProblem.slug);
     updateSaveButton(isAlreadySaved);
